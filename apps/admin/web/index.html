@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="admin">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>admin</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!--
+      Try loading a local CanvasKit before falling back to the CDN. This
+      allows running the built web app offline IF the `canvaskit/` folder
+      (from a `flutter build web` output) is copied into this `web/` folder.
+      If local load fails, we fall back to the CDN so builds still work
+      when internet is available.
+    -->
+    <script>
+      (function(){
+        // local path where canvaskit would exist if copied from build/web
+        var localCanvaskit = 'canvaskit/chromium/canvaskit.js';
+        var cdnCanvaskit = 'https://www.gstatic.com/flutter-canvaskit/035316565ad77281a75305515e4682e6c4c6f7ca/chromium/canvaskit.js';
+
+        function loadScript(src, onload, onerror){
+          var s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = onload;
+          s.onerror = onerror;
+          document.head.appendChild(s);
+        }
+
+        // First try local; if it fails, try CDN; if that fails, still continue
+        loadScript(localCanvaskit, function(){
+          console.log('Loaded local CanvasKit');
+        }, function(){
+          console.warn('Local CanvasKit not found, falling back to CDN');
+          loadScript(cdnCanvaskit, function(){
+            console.log('Loaded CanvasKit from CDN');
+          }, function(){
+            console.error('Failed to load CanvasKit from CDN/local');
+          });
+        });
+      })();
+    </script>
+
+    <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
